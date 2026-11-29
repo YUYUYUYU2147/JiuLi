@@ -1,5 +1,84 @@
 # Changelog
 
+## [4.3.16](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.15...jiuli-v4.3.16) (2026-11-27)
+
+
+### 🐛 Bug 修复
+
+* genshin 重载刷新失败时保留已有模块引用 ([1709fa8](https://github.com/HL-z7/JiuLi/commit/1709fa8f2ee8334d445c4507d81a586fd7c7eb46))
+* **runtime:** refresh genshin model references after reload ([dc29380](https://github.com/HL-z7/JiuLi/commit/dc29380e3c8fee81571d3c6af22601bf80a886a4))
+* **runtime:** refresh genshin model references after reload ([6570d2a](https://github.com/HL-z7/JiuLi/commit/6570d2aec85085824ea74be756e1f14edf81b757))
+
+## [4.3.15](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.14...jiuli-v4.3.15) (2026-11-21)
+
+
+### 🐛 Bug 修复
+
+* 更新冲突时列出被拒绝覆盖的文件 ([256617c](https://github.com/HL-z7/JiuLi/commit/256617c5f69fcb29a9768c6b08d02dc2b3dfb6ab))
+
+## [4.3.14](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.13...jiuli-v4.3.14) (2026-11-20)
+
+
+### 🐛 Bug 修复
+
+* 自动退群只在被好友拉进小群时触发 ([255e273](https://github.com/HL-z7/JiuLi/commit/255e273b17c8eadb962094289812101352798c3c))
+
+## [4.3.13](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.12...jiuli-v4.3.13) (2026-11-20)
+
+
+### 🐛 Bug 修复
+
+* Redis 断线后自动重连 ([#38](https://github.com/HL-z7/JiuLi/issues/38)) ([4693cd3](https://github.com/HL-z7/JiuLi/commit/4693cd3362942ab386910561f8f8edb72030f7a3))
+
+## [4.3.12](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.11...jiuli-v4.3.12) (2026-11-19)
+
+
+### 🐛 Bug 修复
+
+* 云崽ck兼容层读库失败不再删文件，新增 ck 回写恢复 ([20f4a36](https://github.com/HL-z7/JiuLi/commit/20f4a361abcc0dfa8e17acfb609c2de3c9269c9e))
+
+## [4.3.11](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.10...jiuli-v4.3.11) (2026-11-17)
+
+
+### 🐛 Bug 修复
+
+* 更新前丢弃 package.json 与 pnpm-workspace.yaml 的本地改动 ([7cb3665](https://github.com/HL-z7/JiuLi/commit/7cb36653422700b0f1a14fb3f4aced8122009e2c))
+
+## [4.3.10](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.9...jiuli-v4.3.10) (2026-11-17)
+
+
+### 🐛 Bug 修复
+
+* 内存降级补齐 zset 命令与命令别名 ([74a86f9](https://github.com/HL-z7/JiuLi/commit/74a86f9b23e2e711f4897968cd5b340654c370ed))
+
+## [4.3.9](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.8...jiuli-v4.3.9) (2026-11-16)
+
+
+### 🐛 Bug 修复
+
+* node jiuli m/s 启动前检查端口，插件更新改为原地重启 ([a7eff5a](https://github.com/HL-z7/JiuLi/commit/a7eff5ab3f7c7c0e3fbc8eae5251f4fddf2ce367))
+
+## [4.3.8](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.7...jiuli-v4.3.8) (2026-11-16)
+
+
+### 🐛 Bug 修复
+
+* 热重载代数按插件隔离（避免其他插件动态导入拿到未初始化的新模块） ([347b4d7](https://github.com/HL-z7/JiuLi/commit/347b4d75de83472bcd349949477b72bf3e9a7c23))
+
+## [4.3.7](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.6...jiuli-v4.3.7) (2026-11-14)
+
+
+### 🐛 Bug 修复
+
+* 释放重载与运行期累积的插件和日志资源（Mock 记录/MemoryRedis 过期/日志轮转/多实例卸载） ([e3627e6](https://github.com/HL-z7/JiuLi/commit/e3627e67d075202da830c731fc637633655858ee))
+
+## [4.3.6](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.5...jiuli-v4.3.6) (2026-11-12)
+
+
+### 📝 文档
+
+* 许可表述统一为 GPL-3.0 ([54fca96](https://github.com/HL-z7/JiuLi/commit/54fca967c4ad3795bb6bf8b5bc856cdb01d505b8))
+
 ## [4.3.5](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.4...jiuli-v4.3.5) (2026-11-07)
 
 
