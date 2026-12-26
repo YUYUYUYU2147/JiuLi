@@ -1,5 +1,97 @@
 # Changelog
 
+## [4.5.4](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.5.3...jiuli-v4.5.4) (2026-12-25)
+
+
+### 🐛 Bug 修复
+
+* 阻止添加词条重放未经保存的文件地址 ([7e77322](https://github.com/HL-z7/JiuLi/commit/7e77322cf652771b0a270d221ef968ae3cfc8d49))
+
+## [4.5.3](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.5.2...jiuli-v4.5.3) (2026-12-24)
+
+
+### 🐛 Bug 修复
+
+* 收紧本地退出接口的触发条件 ([c1abb37](https://github.com/HL-z7/JiuLi/commit/c1abb3741ba6006919843b9e78d0471e33c1acb2))
+* 私聊不再放行 owner 与 admin 权限 ([42406ee](https://github.com/HL-z7/JiuLi/commit/42406ee506532a8c8a7d82e064144b461173137c))
+* 阻止添加消息路径穿越写文件 ([75f62f0](https://github.com/HL-z7/JiuLi/commit/75f62f0187a27f4c311de2ac0ec677be0e9d4623))
+
+## [4.5.2](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.5.1...jiuli-v4.5.2) (2026-12-24)
+
+
+### 🐛 Bug 修复
+
+* 加固鉴权与主人权限边界 ([ddffeeb](https://github.com/HL-z7/JiuLi/commit/ddffeebdc0c802f1aa76793a513f178d5cda646b))
+
+## [4.5.1](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.5.0...jiuli-v4.5.1) (2026-12-21)
+
+
+### ⚡ 性能优化
+
+* 默认自动选择插件加载并发数，优化目录扫描和超时清理 ([b37c135](https://github.com/HL-z7/JiuLi/commit/b37c135a039f74ac5847a5a500cda9ff6f4358a8))
+
+## [4.5.0](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.4.0...jiuli-v4.5.0) (2026-12-17)
+
+
+### ✨ 新功能
+
+* **update:** 全部更新改为并发执行并合并为单条转发聊天记录 ([cf931d0](https://github.com/HL-z7/JiuLi/commit/cf931d04576c0e1d8f021e9f8695dee4ae66f8eb))
+
+## [4.4.0](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.22...jiuli-v4.4.0) (2026-12-15)
+
+
+### ✨ 新功能
+
+* 日志风格可配置，默认保留原版格式 ([d8bda5a](https://github.com/HL-z7/JiuLi/commit/d8bda5a7a7545508e7ad52551668731fdaf663fa))
+
+## [4.3.22](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.21...jiuli-v4.3.22) (2026-12-14)
+
+
+### 🐛 Bug 修复
+
+* 修复启用用户白名单后本地标准输入无响应的问题 ([ef93d61](https://github.com/HL-z7/JiuLi/commit/ef93d61564bca2ff21f3ef35c06ee4715b757f82))
+
+## [4.3.21](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.20...jiuli-v4.3.21) (2026-12-12)
+
+
+### 🐛 Bug 修复
+
+* 定时任务按名字取到插件实例方法 ([52dc764](https://github.com/HL-z7/JiuLi/commit/52dc7648f78435e5f77aace445749af98e294892))
+* 文档里的插件写法全部生效 ([87cbd9b](https://github.com/HL-z7/JiuLi/commit/87cbd9b1c37b66a0163665f14674ca8f09b71520))
+
+## [4.3.20](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.19...jiuli-v4.3.20) (2026-12-11)
+
+
+### 🐛 Bug 修复
+
+* 重启时重读 pm2 配置 ([b3acce3](https://github.com/HL-z7/JiuLi/commit/b3acce3d4b0e16180a03d96ff19aea47eaeb2467))
+
+## [4.3.19](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.18...jiuli-v4.3.19) (2026-12-11)
+
+
+### 🐛 Bug 修复
+
+* 插件覆盖 segment 后引用回复不再报错 ([3682613](https://github.com/HL-z7/JiuLi/commit/3682613d1613fa89036c64596fb471ca9e30ef1e))
+
+
+### 📝 文档
+
+* README 增加 JiuLi App 入口 ([1eb90c9](https://github.com/HL-z7/JiuLi/commit/1eb90c90a7e8f45150f545099ec50c2bf2abc6c0))
+
+## [4.3.18](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.17...jiuli-v4.3.18) (2026-12-01)
+
+
+### 🤖 CI/CD 配置
+
+* 自动在 Release PR 标题追加变更摘要 ([25b1866](https://github.com/HL-z7/JiuLi/commit/25b1866da2c51d77b7b782f52ed1e968563c8bd1))
+
+## [4.3.17](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.16...jiuli-v4.3.17) (2026-12-01)
+
+
+### 🐛 Bug 修复
+
+* 加固热重载与框架资源回收 ([e721d3c](https://github.com/HL-z7/JiuLi/commit/e721d3c503271a136a57b468aad5da14b06c04f8))
+
 ## [4.3.16](https://github.com/HL-z7/JiuLi/compare/jiuli-v4.3.15...jiuli-v4.3.16) (2026-11-27)
 
 

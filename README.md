@@ -10,6 +10,13 @@
 - **可换适配器**：协议端通过适配器插件接入（`Bot.adapter.push`）
 - 性能：`e.runtime` 懒加载、事件类型索引、单实例分发、计数批量写回、日志惰性求值
 
+## 手机客户端
+
+[JiuLi App](https://github.com/HL-z7/JiuLi-app) 是框架的原生 Android 客户端（Kotlin + Compose，Android 8.0 起）：在手机上安装运行环境、启停框架、查看仪表盘与日志、编辑插件和数据库，还能用独立 AI 助手处理框架掉线时的排障，不依赖电脑。
+
+- 下载：[GitHub Releases](https://github.com/HL-z7/JiuLi-app/releases/latest)
+- 介绍与安装：[JiuLi App](https://hlz7.com/jiuli/app/) · [安装指南](https://hlz7.com/jiuli/app-install/)
+
 ## 快速开始
 
 两种取法，按「要不要自己编译内核」二选一：
@@ -40,8 +47,9 @@ git clone -b release --depth 1 https://gh-proxy.org/https://github.com/HL-z7/Jiu
 ```bash
 node .
 > #玖璃帮助
-> #设置主人
 ```
+
+绑定主人时，用要绑定的账号私聊机器人发送 `#设置主人`，在运行终端核对机器人和申请人账号后，120 秒内在原会话输入验证码。已有主人可私聊同一机器人发送 `#设置主人验证码` 查看待验证的申请。验证码只能尝试一次。
 
 CLI 用法 `node jiuli <命令>`（等价 `pnpm jiuli`）：
 
@@ -82,6 +90,8 @@ CLI 用法 `node jiuli <命令>`（等价 `pnpm jiuli`）：
 
 目录地图与加载规则见 [plugins/README.md](plugins/README.md)。
 
+启用 `other.yaml` 的用户白名单（`whiteUser`）后，仍可直接在本机终端输入指令，无需把 `stdin` 加入白名单。用户黑名单（`blackUser`）仍然生效。
+
 ## 日志
 
 ```
@@ -104,14 +114,29 @@ CLI 用法 `node jiuli <命令>`（等价 `pnpm jiuli`）：
 未指定 id 的框架级日志会显示 `[  JiuLi  ]`。
 
 - 收发消息内容、命中插件与正则、耗时都会记录（`bot.yaml → log_msg: false` 可关）
+- `bot.yaml → log_style` 选择日志风格（默认 `default`）：`default` 是上面的原版箭头格式（`收 ◀ / 中 ▶ / 完成`）；`badge` 是徽章格式，`接收 / 发送 / 命中 / 完成 / 跳过 / 过慢` 等带底色标签、长群号和 QQ 缩写显示、@ 与引用展开成名字，插件耗时超阈值时改为 `过慢` 警告
 - 指令命中规则但插件没响应时会补一句提示（默认关；开启后也只对 `#` 开头的消息提示，
   `bot.yaml → no_handler_tip` / `no_handler_tip_prefix`）
 - 插件并行导入，启动慢时看「启动关键路径」那一行（详见[排查](docs/architecture.md#启动耗时分析)）
+
+## 插件并发加载
+
+在 `config/config/jiuli.yaml` 已有的 `perf` 下修改以下设置，重启后生效。
+
+```yaml
+perf:
+  load_concurrency: auto
+```
+
+- `load_concurrency` 控制同时导入的入口数。带 `index.js` 的目录算一个入口。默认 `auto` 按可用 CPU 数取 1～8。已有的手动配置继续生效，填 1 串行导入，也可以填大于 8 的正整数。插件同步计算多时，提高并发未必加速。
+- 启动日志显示峰值并发、上限和各阶段耗时。debug 日志最多列出 8 个慢入口的导入时间、构造总耗时和最长一次 init 耗时。并发等待与共享依赖的耗时有重叠，不能直接相加。
 
 ## 热重载
 
 内核监听整个 `plugins/` 目录，新增 / 修改 / 删除 js、新建插件目录约 2 秒内自动生效
 （含 `index.js` 与 `apps/` 深层文件），`bot.yaml → file_watch: false` 可关。
+
+Node 会保留热重载产生的旧模块，直到进程退出。手动和自动热重载都可以连续使用。重载过的进程在连续两次主 GC 后仍占用至少 85% JS 堆时，内置守护模式会自动重启回收，外部守护模式会告警；可用 `jiuli.yaml → perf.reload_restart_on_heap_pressure: false` 关闭自动回收。
 
 卸载插件时会清理它注册的 express 路由与 WebSocket 路径，自带 Web 服务的插件反复重载不会出现路由重复或端口占用。
 
@@ -244,6 +269,7 @@ node jiuli a <插件仓库地址>     # 或手动复制目录后 pnpm install
 - `jiuli.yaml`：`compat.spoof_yunzai`、`redis_fallback`、`perf.*`
 - `group.yaml`：群冷却、`enable` / `disable` 功能开关
 - `server.yaml`：`url` / `port`（默认 1721）、`auth`（`access_token: <密钥>`，支持同名请求头、`Authorization: Bearer` 或 query 参数）、`public`（免鉴权路径前缀，面板类插件挂载的路径要加进来，例如 `/hl-icqq-web`、`/hl-qqbot-web`；插件也可以在挂载时 push 到 `Bot.express.public` 自行登记）、`trust_local_network`（未配 `auth` 时内网直连是否免鉴权，默认 `true`）、`allow_remote`（未配 `auth` 时是否允许公网直连，默认 `false`）
+  - 公开路径按完整路径段匹配。请将协议端的 WebSocket 路径保留在鉴权范围内。带 `Origin` 的连接无法使用本机或内网免鉴权，请给协议端和服务器配置相同的令牌。
 
 ## 开发
 
@@ -280,6 +306,7 @@ Release-As: 3.4.1
 ```
 
 release-please 会按这个版本出 Release PR（合并后才生效，平时不用写）。
+工作流会把本次 changelog 摘要自动追加到 Release PR 标题，直接点 `Squash and merge` 后，构建版 `#更新日志` 就能看到具体变更。
 
 ## 许可
 
